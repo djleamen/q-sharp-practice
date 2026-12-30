@@ -10,6 +10,7 @@ import Microsoft.Quantum.Canon.*;
 operation Main() : (Int, Int, Int, Int) {
     mutable numOnesQ1 = 0;
     mutable numOnesQ2 = 0;
+    mutable numAgree = 0;
     let count = 1000;
     let initial = Zero;
 
@@ -30,6 +31,10 @@ operation Main() : (Int, Int, Int, Int) {
         if resultQ2 == One {
             numOnesQ2 += 1;
         }
+        // Each qubit alone looks like a coin flip; entanglement is in the match.
+        if resultQ1 == resultQ2 {
+            numAgree += 1;
+        }
     }
 
     SetQubitState(Zero, q1);             
@@ -39,6 +44,7 @@ operation Main() : (Int, Int, Int, Int) {
     Message($"Q1 - Ones: {numOnesQ1}");
     Message($"Q2 - Zeros: {count - numOnesQ2}");
     Message($"Q2 - Ones: {numOnesQ2}");
+    Message($"Q1 and Q2 agree: {numAgree} of {count}");
     return (count - numOnesQ1, numOnesQ1, count - numOnesQ2, numOnesQ2 );
 
     }
